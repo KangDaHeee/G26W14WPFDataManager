@@ -5,8 +5,23 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:G26W14WPFDataManager"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="건담 데이터" Height="520" Width="820">
+    <DockPanel Margin="16">
+        <Image DockPanel.Dock="Right" Width="240" Margin="12"
+               Stretch="Uniform" Source="{Binding SelectedMS.ImageUrl}" />
+        <UniformGrid  DockPanel.Dock="Bottom" Columns="2">
+            <Button Content="추가" Command="{Binding AddCommand}" Margin="12" />
+            <Button Content="삭제" Command="{Binding RemoveCommand}" Margin="12" />
+        </UniformGrid>
+        <DataGrid ItemsSource="{Binding Gundams}"
+                  SelectedItem="{Binding SelectedMS}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="이름" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="기체 번호" Binding="{Binding Model}" Width="*" />
+                <DataGridTextColumn Header="소속" Binding="{Binding Faction}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
 </Window>
